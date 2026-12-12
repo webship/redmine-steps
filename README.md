@@ -230,6 +230,10 @@ The logo is Redmine's, as [Simple Icons](https://simpleicons.org) 16.37.0 ships 
 set lists for it, under the licence the set gives it, CC BY-SA 2.5; its source is
 https://www.redmine.org/projects/redmine/wiki/logo. It names the platform the pack tests.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT (see `LICENSE`).
