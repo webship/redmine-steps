@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/redmine-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/redmine-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/redmine-steps) · [GitHub](https://github.com/webship/redmine-steps) · [Issues](https://github.com/webship/redmine-steps/issues) · [Releases](https://github.com/webship/redmine-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/redmine-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Redmine, the open-source project management and issue tracking software, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a project's work goes through:
@@ -123,6 +127,16 @@ npx cucumber-js tests/features/issues.feature        # one feature
 CUCUMBER_TAGS=@versions npx cucumber-js              # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/redmine-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-redmine`](https://webship.co/docs/webship-workspace/1.0.x/plugins/redmine) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-redmine#install).
+
 ## Steps
 
 ### Projects
@@ -193,6 +207,19 @@ own step only.
   `cmd-tools-redmine-cli.sh <site> --tidy` removes them, or delete them as the managing account.
 - A refusal the site answers with an error status (a wrong password, a project an account may not open) makes the
   browser log a failed request: give those scenarios `@js-off`.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Redmine (the build makes them with its own tools).
+
+| User | Role in Redmine | What they can do |
+| --- | --- | --- |
+| `owner` | Manager | Project settings, members, everything in the project |
+| `member` | Developer | Works issues, logs time, repository |
+| `reader` | Reporter | Files issues and comments |
+| `stranger` | (Non member) | Public projects only |
+
+Roles as Redmine documents them: https://www.redmine.org/projects/redmine/wiki/getting_started
 
 ## Test users
 
